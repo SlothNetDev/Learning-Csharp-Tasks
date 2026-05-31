@@ -1,0 +1,14 @@
+/home/liebe/RiderProjects/learningcSharp101/learningcSharp101/bin/Debug/net10.0/learningcSharp101
+/home/liebe/RiderProjects/learningcSharp101/learningcSharp101/bin/Debug/net10.0/learningcSharp101.deps.json
+/home/liebe/RiderProjects/learningcSharp101/learningcSharp101/bin/Debug/net10.0/learningcSharp101.runtimeconfig.json
+/home/liebe/RiderProjects/learningcSharp101/learningcSharp101/bin/Debug/net10.0/learningcSharp101.dll
+/home/liebe/RiderProjects/learningcSharp101/learningcSharp101/bin/Debug/net10.0/learningcSharp101.pdb
+/home/liebe/RiderProjects/learningcSharp101/learningcSharp101/obj/Debug/net10.0/learningcSharp101.GeneratedMSBuildEditorConfig.editorconfig
+/home/liebe/RiderProjects/learningcSharp101/learningcSharp101/obj/Debug/net10.0/learningcSharp101.AssemblyInfoInputs.cache
+/home/liebe/RiderProjects/learningcSharp101/learningcSharp101/obj/Debug/net10.0/learningcSharp101.AssemblyInfo.cs
+/home/liebe/RiderProjects/learningcSharp101/learningcSharp101/obj/Debug/net10.0/learningcSharp101.csproj.CoreCompileInputs.cache
+/home/liebe/RiderProjects/learningcSharp101/learningcSharp101/obj/Debug/net10.0/learningcSharp101.dll
+/home/liebe/RiderProjects/learningcSharp101/learningcSharp101/obj/Debug/net10.0/refint/learningcSharp101.dll
+/home/liebe/RiderProjects/learningcSharp101/learningcSharp101/obj/Debug/net10.0/learningcSharp101.pdb
+/home/liebe/RiderProjects/learningcSharp101/learningcSharp101/obj/Debug/net10.0/learningcSharp101.genruntimeconfig.cache
+/home/liebe/RiderProjects/learningcSharp101/learningcSharp101/obj/Debug/net10.0/ref/learningcSharp101.dll
