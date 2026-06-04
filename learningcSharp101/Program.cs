@@ -2,121 +2,193 @@
 
 public class Program
 {
+    public static Random Random = new Random();
     static void Main(string[] args)
     {
-        Console.Title = "Celsius ↔ Fahrenheit ↔ Kelvin";
+        Console.Title = "Number Guessing Game";
+        var easyMode = Random.NextInt64(1, 50);
+        var mediumMode = Random.NextInt64(1, 100);
+        var hardMode = Random.NextInt64(1, 200);
+        int userCountTrial = 0;
         while (true)
         {
-            //first input
-            Console.Write("From:");
-            Console.Write("Press 1: Celsius\n " +
-                          "Press 2: Fahrenheit\n" +
-                          "Press 3: Kelvin: ");
-            if (!int.TryParse(Console.ReadLine(), out int input1))
+            Console.WriteLine("Press 1: Easy 1-50\n" +
+                              "Press 2: Medium 1-100\n" +
+                              "Press 3: Hard 1-200");
+            Console.Write("Answer: ");
+            if (!int.TryParse(Console.ReadLine(), out int inputlevel) || 
+                inputlevel != 1 && inputlevel != 2 && inputlevel != 3)
             {
-                Console.WriteLine("Invalid Input, Please Try Again.");
+                Console.WriteLine("\nIncorrect Input, Please try again");
                 continue;
             }
-            
-            //Second input
-            Console.Write("\nTo:");
-            Console.Write("Press 1: Celsius\n " +
-                          "Press 2: Fahrenheit\n" +
-                          "Press 3: Kelvin: ");
-            if (!int.TryParse(Console.ReadLine(), out int input2))
+            else
             {
-                Console.WriteLine("Invalid Input, Please Try Again.");
-                continue;
-            }
-            
-            if (input1 == 1 && input2 == 1)
-            {
-                Console.WriteLine("\nYou cannot choose same temperature\n");
-                continue;
-            }
-            else if (input1 == 2 && input2 == 2)
-            {
-                Console.WriteLine("\nYou cannot choose same temperature\n");
-                continue;
-            }
-            else if (input1 == 3 && input2 == 3)
-            {
-                Console.WriteLine("\nYou cannot choose same temperature\n");
-                continue;
-            }
-            
-            //third input
-            Console.Write("\nValue to Convert: ");
-            if (!float.TryParse(Console.ReadLine(), out float valueToConvert))
-            {
-                Console.WriteLine("Invalid Answer, Please Try Again.");
-                continue;   
+                string computerAnswer = "";
+                do
+                {
+                    Console.WriteLine("\nTrial Count " + userCountTrial++);
+                    var inputNumber = UserInput();
+                    
+                        
+                    switch (inputlevel)
+                    {
+                        case 1:
+                            computerAnswer = EasyMode(inputNumber, easyMode);
+                            break;
+                        case 2:
+                            computerAnswer = MediumMode(inputNumber, mediumMode);
+                            break;
+                        case 3:
+                            computerAnswer =  HardMode(inputNumber,hardMode);
+                            break;
+                    }
+                    Validator(computerAnswer,inputlevel,inputNumber);
+
+                    #region CheckingTrialCount
+
+                    if (inputlevel == 1)
+                    {
+                        if (userCountTrial == 10)
+                        {
+                            Console.WriteLine("\nYou failed");
+                            break;
+                        }
+                    }
+                    else if(inputlevel == 2)
+                    {
+                        if (userCountTrial == 20)
+                        {
+                            Console.WriteLine("\nYou failed");
+                            break;
+                        }
+                    }
+                    else
+                    {
+                        if (userCountTrial == 30)
+                        {
+                            Console.WriteLine("\nYou failed");
+                            break;
+                        }
+                    }
+
+                    #endregion
+                } while (computerAnswer == "Too high" || computerAnswer == "Too low" || computerAnswer.Contains("Input cannot be"));
+                
+                Console.Write("Press q to exit: ");
+                string quitGame = Console.ReadLine();
+                if(quitGame == "q")
+                    break;
+                userCountTrial = 0;
             }
 
-            
-            Calculator(input1, input2, valueToConvert);
-        
-            Console.Write("\nEnter q to quit: ");
-            string? quit = Console.ReadLine()?.ToLower();
-
-            if (quit.Equals("q"))
-            {
-                break;
-            }
+           
+                
         }
-
-        
     }
-    #region Celsius Conversion Formula
-    //	°F = °C × 9/5 + 32
-    static float CelsiusToFahrenheit(float input) => input * 9 / 5 + 32;
-    //  K = °C + 273.15
-    static float CelsiusToKelvin(float input) => input + 273.15f;
-    #endregion
 
-    #region Fahrenheit Conversion Formula
-    //°C = (°F − 32) × 5/9
-    static float FahrenheitToCelsius(float input) => (input - 32) * 5 / 9;
-    // K = (°F + 459.67) × 5/9
-    static float FahrenheitToKelvin(float input) => (input + 459.67f) * 5 / 9;
-    #endregion
-
-    #region Kelvin Conversion Formula
-    //°C = K − 273.15
-    static float KelvinToCelsius(float input) => input - 273.15f;
-    //°F = K × 9/5 − 459.67
-    static float KelvinToFahrenheit(float input) => input * 9 / 5 - 459.67f;
-    #endregion
-
-    static void Calculator(int input1, int input2, float value)
+    public static int UserInput()
     {
-        
-        
-        //celsius to fahrenheit
-        if (input1.Equals(1) == input2.Equals(2))
+        Console.Write("Enter a number: ");
+        if (!int.TryParse(Console.ReadLine(), out int userInputNumber))
         {
-            Console.WriteLine(CelsiusToFahrenheit(value) + "°F");
+            Console.WriteLine("\nIncorrect Input, Please try again");
         }
-        else if (input1.Equals(1) == input2.Equals(3))
+        return userInputNumber;
+    }
+    static string EasyMode(int  inputNumber, long randomNumber)
+    {
+        if (inputNumber > randomNumber)
         {
-            Console.WriteLine(CelsiusToKelvin(value) + "K");
+            return "Too high";
         }
-        else if (input1.Equals(2) == input2.Equals(1))
+        else if (inputNumber < randomNumber)
         {
-            Console.WriteLine(FahrenheitToCelsius(value) + "°C");
+            return "Too low";
         }
-        else if (input1.Equals(2) == input2.Equals(3))
+        else
         {
-            Console.WriteLine(FahrenheitToKelvin(value) + "K");
-        }
-        else if (input1.Equals(3) == input2.Equals(1))
-        {
-            Console.WriteLine(KelvinToCelsius(value) + "°C");
-        }
-        else if (input1.Equals(3) == input2.Equals(2))
-        {
-            Console.WriteLine(KelvinToFahrenheit(value) + "°F");
+            return "Congratulations, you won";
         }
     }
-    
+   static string MediumMode(int  inputNumber, long randomNumber)
+    {
+        if (inputNumber > randomNumber)
+        {
+            return "Too high";
+        }
+        else if (inputNumber < randomNumber)
+        {
+            return "Too low";
+        }
+        else
+        {
+            return "Congratulations, you won";
+        }
+    }
+   static string HardMode(int  inputNumber, long randomNumber)
+    {
+        if (inputNumber > randomNumber)
+        {
+            return "Too high";
+        }
+        else if (inputNumber < randomNumber)
+        {
+            return "Too low";
+        }
+        else
+        {
+            return "Congratulations, you won";
+        }
+    }
+
+    static void Validator(string computerAnswer, int inputlevel, int inputNumber)
+    {
+        if (inputlevel == 1)
+        {
+            if (inputNumber > 50 || inputNumber < 1)
+            {
+                Console.WriteLine("Input cannot be greater than 50 or less than 1");
+            }
+            else if (computerAnswer ==  "Too high")
+            {
+                Console.WriteLine("Input was too high");
+            }
+            else if (computerAnswer ==  "Too low")
+            {
+                Console.WriteLine("Input was too low");
+            }
+        }
+        if (inputlevel == 2)
+        {
+            if (inputNumber > 100 || inputNumber < 1)
+            {
+                Console.WriteLine("Input cannot be greater than 100 or less than 1");
+            }
+            else if (computerAnswer ==  "Too high")
+            {
+                Console.WriteLine("Input was too high");
+            }
+            else if (computerAnswer ==  "Too low")
+            {
+                Console.WriteLine("Input was too low");
+            }
+        }
+        if (inputlevel == 3)
+        {
+            if (inputNumber > 200 || inputNumber < 1)
+            {
+                Console.WriteLine("Input cannot be greater than 200 or less than 1");
+            }
+            else if (computerAnswer ==  "Too high")
+            {
+                Console.WriteLine("Input was too high");
+            }
+            else if (computerAnswer ==  "Too low")
+            {
+                Console.WriteLine("Input was too low");
+            }
+        }
+        
+    }
 }
